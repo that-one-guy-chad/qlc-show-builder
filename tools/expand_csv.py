@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Expand a QLC light-map CSV: apply repeat rows, convert measures to ms.
 
-Usage: python3 tools/expand_csv.py light_map.csv --bpm 150 [--divisions 4] [--json]
+Usage: python3 tools/expand_csv.py light_map.csv --bpm 150 [--divisions 4] [--json] [--rig rig/rig.json]
+
+With a rig (default: rig/rig.json in the repo, if present) the CSV header must be
+Measure, Notes, then the rig's lane columns in order; mismatches are reported.
 
 Measure forms: `M`, `M.D` (division D of M), `M.beat.sub` (sub = 8th within beat).
 Repeat rows (column A): `Nx repeat mA-B` or `repeat mA-B Nx`. Copies measures
 [A, B) N more times starting at B. `context` rows are reported, not placed.
 Blank lane cells mean "leave lane as is". Notes never create cues.
 """
-import argparse, csv, json, re, sys
+import argparse, csv, json, os, re, sys
 
 REP = re.compile(r"^\s*(?:(\d+)\s*x\s+repeat\s+m(\d+)\s*-\s*(\d+)|repeat\s+m(\d+)\s*-\s*(\d+)\s+(\d+)\s*x)\s*$", re.I)
 
@@ -29,9 +32,16 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("csv"); a.add_argument("--bpm", type=float, required=True)
     a.add_argument("--divisions", type=int, default=4); a.add_argument("--json", action="store_true")
+    a.add_argument("--rig")
     a = a.parse_args()
     rows = list(csv.reader(open(a.csv, newline="", encoding="utf-8-sig")))
     head, body = rows[0], rows[1:]
+    rp = a.rig or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rig", "rig.json")
+    if os.path.exists(rp):
+        lanes = [l["column"] for l in json.load(open(rp))["lanes"]]
+        want = ["Measure", "Notes"] + lanes
+        if [h.strip() for h in head] != want:
+            print(f"WARNING: CSV header {head} != rig columns {want}; confirm column mapping with the user", file=sys.stderr)
     context, events = [], []   # event: (measure, div, sub, row)
     for r in body:
         r = (r + [""] * len(head))[:len(head)]

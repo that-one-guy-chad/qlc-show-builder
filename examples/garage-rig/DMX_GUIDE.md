@@ -13,7 +13,7 @@ Sources: COLORstrip / COLORstrip Mini UM Rev. 1; GigBAR 2 UM Rev. 5.
 
 QLC **Address** is **0-based** (Address `0` = DMX start **1**). This guide uses **1-based** DMX starts.
 
-| Label | Fixture name (Scene Starter) | Mode | Start | Range |
+| Label | Fixture name (Garage Starter) | Mode | Start | Range |
 |-------|------------------------------|------|------:|-------|
 | **CS1** | ColorStrip Mini 1 - Ceiling | 4-CH | **1** | 1–4 |
 | **Aux** | ColorStrip Mini 2 - Aux | 4-CH | **5** | 5–8 |
@@ -46,7 +46,7 @@ Synthesize only when the library has no match, for example:
 - Specific strobe Hz, derby/laser spin rates, sound-strobe bands
 - Effect combos that aren’t a single preset (after merging what you can from library parts)
 
-**Conventions that match Scene Starter encoding** (use these when inventing so looks stay consistent):
+**Conventions that match Garage Starter encoding** (use these when inventing so looks stay consistent):
 
 | Fixture | Convention |
 |---------|------------|
@@ -98,7 +98,7 @@ Unused channels in a mode: send **0** unless you want side effects (e.g. raising
 
 ## GigBAR 2 — 23CH (primary)
 
-Scene Starter / shows use **23CH** only. (11CH / 3CH exist on the fixture but are not patched here.)
+Garage Starter / shows use **23CH** only. (11CH / 3CH exist on the fixture but are not patched here.)
 
 ### Pars — CH1–10
 

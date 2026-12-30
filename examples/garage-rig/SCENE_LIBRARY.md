@@ -1,6 +1,6 @@
 # Scene / cue library (presets)
 
-Maps CSV cell text → existing Functions in `Scene Starter.qxw`.
+Maps CSV cell text → existing Functions in `Garage Starter.qxw`.
 
 - Cell starts with **`SC`** → resolve with this file, copy that Function’s `FixtureVal` for the lane’s fixture ID, then **filter to the lane’s channel group** (see below).
 - Cell is free text that clearly means a library look → same mapping (no `SC` required).
@@ -89,6 +89,6 @@ When the cell does **not** start with `SC` but still matches a preset, map it he
 
 **Not library looks** (custom intensity, chase programs, fade/sound modes, odd color mixes, timed FX phrasing that isn’t a preset): build with [DMX_GUIDE.md](DMX_GUIDE.md) for **that lane’s channels only**.
 
-**`ramp` / `morph` / continuous crossfade:** do **not** use a static Scene — see [BUILD_SHOW.md](BUILD_SHOW.md) “Ramps and morphs” (SingleShot Chaser). Ask once if start/end/duration is unclear.
+**`ramp` / `morph` / continuous crossfade:** do **not** use a static Scene — see [BUILD_SHOW.md](../../docs/BUILD_SHOW.md) “Ramps and morphs” (SingleShot Chaser). Ask once if start/end/duration is unclear.
 
 If intent is ambiguous, ask once before inventing channels.

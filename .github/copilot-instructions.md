@@ -1,1 +1,1 @@
-To build a QLC+ show from audio + CSV, follow docs/BUILD_SHOW.md. See AGENTS.md for key rules.
+See AGENTS.md. Rig setup: docs/SETUP_RIG.md. Building a show: docs/BUILD_SHOW.md.

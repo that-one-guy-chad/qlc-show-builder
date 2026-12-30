@@ -1,8 +1,8 @@
-# rig.json schema (draft, v1)
+# rig.json schema (v1)
 
 `rig.json` describes a lighting rig so an agent (or `tools/` scripts) can build the CSV header, the Show tracks, the channel filters and a starter scene library without anything hardcoded. A complete example is [`examples/garage-rig/rig.json`](../examples/garage-rig/rig.json).
 
-> Status: draft. Nothing in `tools/` reads this file yet.
+> `tools/rig.py` reads this file (`scaffold`, `validate`, `init`), and `expand_csv.py` / `validate_qxw.py` use its lanes. Your own rig lives in `rig/rig.json`; see [SETUP_RIG.md](SETUP_RIG.md).
 
 ## Conventions
 
@@ -76,15 +76,15 @@ Informational: `off`, `blank_cell`, and `colors` (the stock color names a genera
 
 ## Intended use
 
-1. An agent interviews the user for fixtures, modes and addresses, and reads each `.qxf` (installed with QLC+, e.g. `/Applications/QLC+.app/Contents/Resources/Fixtures/`) to propose lanes and roles.
+1. An agent interviews (docs/SETUP_RIG.md) the user for fixtures, modes and addresses, and reads each `.qxf` (installed with QLC+, e.g. `/Applications/QLC+.app/Contents/Resources/Fixtures/`) to propose lanes and roles.
 2. The user approves lanes, colors and variants; the agent writes `rig.json`.
-3. A generator derives the CSV header and template, a starter `.qxw` with the fixtures patched, and a generic scene library (`<short> <Color>`, `<short> Off`, plus variants).
+3. `tools/rig.py init` derives the CSV template, a starter `.qxw` with the fixtures patched, and a generic scene library (`<short> <Color>`, `<short> Off`, plus `<short> <Color> - <Variant>`).
 4. Show building, `expand_csv.py` and `validate_qxw.py` read lanes from `rig.json` instead of fixed tables.
 
 ## Not covered (v1)
 
 Pan/tilt, gobos, prisms, moving heads, multi-universe timing, non-4/4 time, fixtures where one lane needs values that depend on another channel (use `constraints` text for now).
 
-## Values to verify
+## Notes on the garage example
 
-The `colors` values in the garage example for yellow, magenta, cyan and white on the derby (112/137/162/187) are band midpoints from `docs/DMX_GUIDE.md`; confirm them against the scenes in `templates/Scene Starter.qxw` before the generator treats this file as the source of truth.
+`examples/garage-rig/rig.json` was written by hand to match the hand-built `Garage Starter.qxw`. The derby yellow/magenta/cyan/white values (112/137/162/187) are band midpoints from its DMX guide and were not compared against that starter's scenes.

@@ -1,5 +1,5 @@
 ---
-description: Build a QLC+ show from audio + CSV
+description: Set up a rig or build a QLC+ show
 alwaysApply: false
 ---
-Follow docs/BUILD_SHOW.md (see also AGENTS.md).
+See AGENTS.md. Rig setup: docs/SETUP_RIG.md. Building a show: docs/BUILD_SHOW.md.

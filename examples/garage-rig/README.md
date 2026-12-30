@@ -1,6 +1,10 @@
+# Garage rig (worked example)
+
+A complete rig written by hand: `rig.json`, a rich starter file (`Garage Starter.qxw`, 105 scenes), `SCENE_LIBRARY.md` and `DMX_GUIDE.md`. To use it for building, copy this folder to `rig/` at the repo root. Everything below is specific to this rig.
+
 # Garage light shows — how the builder works
 
-Timed Q Light Controller Plus (QLC+) song shows for the rig. Each song is a folder: audio, a CSV light map, and a `.qxw` built from a shared scene library (`Scene Starter.qxw`).
+Timed Q Light Controller Plus (QLC+) song shows for the rig. Each song is a folder: audio, a CSV light map, and a `.qxw` built from a shared scene library (`Garage Starter.qxw`).
 
 The builder does not edit the starter file. It copies it into a new song folder, strips the demo audio and show, keeps the fixture patch, library, and Virtual Console, then adds song-specific scenes and a Show timeline.
 
@@ -22,7 +26,7 @@ shows/<Show Title>/
   <csv filename>
 ```
 
-Template (read-only): `templates/Scene Starter.qxw`
+Template (read-only): `Garage Starter.qxw`
 
 ## DMX patch (Universe 1)
 

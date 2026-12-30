@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
 """Sanity-check a built QLC+ show file.
 
-Usage: python3 tools/validate_qxw.py "shows/My Song/My Song.qxw"
+Usage: python3 tools/validate_qxw.py "shows/My Song/My Song.qxw" [--rig rig/rig.json] [--starter]
+Lane tracks come from the rig (default: rig/rig.json in the repo; without a
+rig only Audio + at least one lane track are required). --starter skips the
+Show checks (for generated starter files).
 Checks: XML parses, unique Function IDs, Show uses TimeDivision Type=Time,
-Audio + six lane tracks present, every ShowFunction references a real
+Audio + one track per rig lane (in order) present, every ShowFunction references a real
 Function, audio Source is a bare filename that exists beside the .qxw,
 cue times are non-negative ints.
 """
-import sys, os
+import sys, os, json, argparse
 import xml.etree.ElementTree as ET
 
-LANES = ["GB Pars", "GB Derby", "CS Ceiling", "CS Aux", "Laser", "GB Strobe"]
-
-def main(p):
+def main(p, rig_path=None, starter=False):
+    LANES = None
+    if rig_path is None:
+        d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rig", "rig.json")
+        rig_path = d if os.path.exists(d) else None
+    if rig_path:
+        LANES = [l["column"] for l in json.load(open(rig_path))["lanes"]]
     errs, warns = [], []
     root = ET.parse(p).getroot()
     ns = {"q": root.tag.split("}")[0].strip("{")} if "}" in root.tag else {}
@@ -23,13 +30,18 @@ def main(p):
     if len(ids) != len(set(ids)): errs.append("duplicate Function IDs")
     idset = set(ids)
     shows = [f for f in funcs if f.get("Type") == "Show"]
-    if not shows: errs.append("no Show function")
+    if not shows and not starter: errs.append("no Show function")
     for sh in shows:
         td = sh.find(q("TimeDivision"))
         if td is None or td.get("Type") != "Time": errs.append(f"Show '{sh.get('Name')}': TimeDivision must be Type=\"Time\"")
         tracks = {t.get("Name"): t for t in sh.findall(q("Track"))}
-        for need in ["Audio"] + LANES:
-            if need not in tracks: errs.append(f"missing track '{need}'")
+        if LANES is None:
+            if "Audio" not in tracks or len(tracks) < 2: errs.append("need an Audio track and at least one lane track (pass --rig to check lanes)")
+        else:
+            for need in ["Audio"] + LANES:
+                if need not in tracks: errs.append(f"missing track '{need}'")
+            order = [t.get("Name") for t in sh.findall(q("Track"))]
+            if [n for n in order if n in LANES] != [l for l in LANES if l in order]: warns.append("lane tracks are not in rig lane order")
         n = 0
         for t in tracks.values():
             for sf in t.findall(q("ShowFunction")):
@@ -50,4 +62,6 @@ def main(p):
     print("OK" if not errs else f"{len(errs)} error(s)")
     return 1 if errs else 0
 
-if __name__ == "__main__": sys.exit(main(sys.argv[1]))
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("qxw"); ap.add_argument("--rig"); ap.add_argument("--starter", action="store_true")
+    a = ap.parse_args(); sys.exit(main(a.qxw, a.rig, a.starter))
