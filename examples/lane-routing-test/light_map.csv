@@ -1,0 +1,8 @@
+Measure,Notes,GB Pars,GB Derby,CS Ceiling,CS Aux,Laser,GB Strobe
+4,lane C,white,,,,,
+5,lane D,off,red,,,,
+6,lane E,,off,white,,,
+7,lane F,,,off,white,,
+8,lane G,,,,off,red,
+9,lane H,,,,,off,Strobe Fast
+10,clear H,,,,,,off

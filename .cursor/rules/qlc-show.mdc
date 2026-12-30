@@ -1,0 +1,5 @@
+---
+description: Build a QLC+ show from audio + CSV
+alwaysApply: false
+---
+Follow docs/BUILD_SHOW.md (see also AGENTS.md).

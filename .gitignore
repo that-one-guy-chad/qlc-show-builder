@@ -1,0 +1,7 @@
+# Your songs (audio is usually copyrighted); keep the folder, ignore contents
+shows/*
+!shows/.gitkeep
+*.autosave.qxw
+*.bak
+*.bak-*
+.DS_Store

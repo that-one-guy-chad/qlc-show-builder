@@ -1,0 +1,7 @@
+Measure,Notes,GB Pars,GB Derby,CS Ceiling,CS Aux,Laser,GB Strobe
+context,Assume full brightness unless stated otherwise.,,,,,,
+1,intro hold,off,off,off,off,off,off
+4,verse in,red,,blue,,,
+5,,blue,red - rotate,off,,Laser Both Slow,
+5.3,half-measure hit,,,white,,,Strobe Fast
+3x repeat m4-8,,,,,,,
