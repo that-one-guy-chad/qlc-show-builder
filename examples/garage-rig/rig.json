@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "name": "Garage",
+  "qlc_version": "5.2.2",
+  "time_signature": "4/4",
+
+  "universes": [
+    { "id": 0, "name": "Universe 1", "output_plugin": "DMX USB" }
+  ],
+
+  "fixtures": [
+    {
+      "id": 0, "label": "CS1", "name": "ColorStrip Mini 1 - Ceiling",
+      "manufacturer": "Chauvet", "model": "ColorStrip Mini", "mode": "Default",
+      "universe": 0, "address": 1, "channels": 4
+    },
+    {
+      "id": 1, "label": "GB", "name": "GigBAR 2 - Ceiling",
+      "manufacturer": "Chauvet", "model": "GigBAR 2", "mode": "23-channel",
+      "universe": 0, "address": 17, "channels": 23
+    },
+    {
+      "id": 2, "label": "Aux", "name": "ColorStrip Mini 2 - Aux",
+      "manufacturer": "Chauvet", "model": "ColorStrip Mini", "mode": "Default",
+      "universe": 0, "address": 5, "channels": 4
+    }
+  ],
+
+  "lanes": [
+    {
+      "column": "GB Pars", "short": "GB Pars", "fixture": 1,
+      "channels": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "roles": {
+        "1": "red", "2": "green", "3": "blue", "4": "uv", "5": "dimmer",
+        "6": "red", "7": "green", "8": "blue", "9": "uv", "10": "dimmer"
+      },
+      "on": { "5": 127, "10": 127 },
+      "colors": {
+        "red":     { "1": 255, "6": 255 },
+        "green":   { "2": 255, "7": 255 },
+        "blue":    { "3": 255, "8": 255 },
+        "yellow":  { "1": 255, "2": 255, "6": 255, "7": 255 },
+        "magenta": { "1": 255, "3": 255, "6": 255, "8": 255 },
+        "cyan":    { "2": 255, "3": 255, "7": 255, "8": 255 },
+        "white":   { "1": 255, "2": 255, "3": 255, "6": 255, "7": 255, "8": 255 }
+      },
+      "constraints": ["Per par, at most 3 of the 4 color channels (R/G/B/UV) on at once."]
+    },
+    {
+      "column": "GB Derby", "short": "GB Derby", "fixture": 1,
+      "channels": [11, 12, 13, 14, 15, 16],
+      "roles": {
+        "11": "color_wheel", "12": "strobe", "13": "rotation",
+        "14": "color_wheel", "15": "strobe", "16": "rotation"
+      },
+      "colors": {
+        "red":     { "11": 37,  "14": 37 },
+        "green":   { "11": 62,  "14": 62 },
+        "blue":    { "11": 87,  "14": 87 },
+        "yellow":  { "11": 112, "14": 112 },
+        "magenta": { "11": 137, "14": 137 },
+        "cyan":    { "11": 162, "14": 162 },
+        "white":   { "11": 187, "14": 187 }
+      },
+      "variants": { "rotate": { "13": 60, "16": 60 } }
+    },
+    {
+      "column": "CS Ceiling", "short": "CS Ceiling", "fixture": 0,
+      "channels": [1, 2, 3, 4],
+      "roles": { "1": "mode", "2": "red", "3": "green", "4": "blue" },
+      "on": { "1": 215 },
+      "colors": {
+        "red":     { "2": 255 },
+        "green":   { "3": 255 },
+        "blue":    { "4": 255 },
+        "yellow":  { "2": 255, "3": 255 },
+        "magenta": { "2": 255, "4": 255 },
+        "cyan":    { "3": 255, "4": 255 },
+        "white":   { "2": 255, "3": 255, "4": 255 }
+      }
+    },
+    {
+      "column": "CS Aux", "short": "CS Aux", "fixture": 2,
+      "channels": [1, 2, 3, 4],
+      "roles": { "1": "mode", "2": "red", "3": "green", "4": "blue" },
+      "on": { "1": 215 },
+      "colors": {
+        "red":     { "2": 255 },
+        "green":   { "3": 255 },
+        "blue":    { "4": 255 },
+        "yellow":  { "2": 255, "3": 255 },
+        "magenta": { "2": 255, "4": 255 },
+        "cyan":    { "3": 255, "4": 255 },
+        "white":   { "2": 255, "3": 255, "4": 255 }
+      }
+    },
+    {
+      "column": "Laser", "short": "Laser", "fixture": 1,
+      "channels": [17, 18, 19],
+      "roles": { "17": "color_wheel", "18": "strobe", "19": "rotation" },
+      "colors": {
+        "red":   { "17": 60 },
+        "green": { "17": 100 },
+        "both":  { "17": 140 }
+      },
+      "variants": { "slow": { "19": 50 }, "fast": { "19": 110 } }
+    },
+    {
+      "column": "GB Strobe", "short": "GB Strobe", "fixture": 1,
+      "channels": [20, 21, 22, 23],
+      "roles": { "20": "pattern", "21": "white_dimmer", "22": "uv_dimmer", "23": "speed" },
+      "constraints": ["Channels 21 and 22 must not both be non-zero."]
+    }
+  ],
+
+  "defaults": {
+    "off": "zero all of a lane's channels",
+    "blank_cell": "hold the lane's previous look",
+    "colors": ["red", "green", "blue", "yellow", "magenta", "cyan", "white"]
+  }
+}

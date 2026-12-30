@@ -21,6 +21,8 @@ Build timed [Q Light Controller Plus](https://qlcplus.org/) (QLC+) light shows f
 | `docs/SETUP.md` | Human overview: patch, CSV lanes, timing |
 | `docs/SCENE_LIBRARY.md` | Maps CSV cell text to presets in the template |
 | `docs/DMX_GUIDE.md` | DMX channel tables for looks not in the library |
+| `docs/RIG_SCHEMA.md` | Draft `rig.json` schema for describing your own rig (not used by tools yet) |
+| `examples/garage-rig/rig.json` | The garage rig written in that schema |
 | `templates/Scene Starter.qxw` | Read-only starter: fixtures, scene library, Virtual Console |
 | `templates/light_map_template.csv` | Blank CSV light map |
 | `tools/expand_csv.py` | Applies repeats and converts measures to ms (stdlib only) |
