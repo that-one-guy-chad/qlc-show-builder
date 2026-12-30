@@ -77,6 +77,26 @@ def find_qxf(manufacturer, model):
     return None
 
 
+def header(path):
+    """(manufacturer, model) from a .qxf without a full parse."""
+    head = open(path, encoding="utf-8", errors="replace").read(4000)
+    m1 = re.search(r"<Manufacturer>(.*?)</Manufacturer>", head)
+    m2 = re.search(r"<Model>(.*?)</Model>", head)
+    return (m1.group(1) if m1 else "?", m2.group(1) if m2 else "?")
+
+
+def search_qxf(text):
+    """All definitions whose manufacturer+model (or file name) contains every word of text."""
+    words = [norm(w) for w in text.split() if norm(w)]
+    out = []
+    for p in sorted(all_qxf()):
+        mfr, model = header(p)
+        hay = norm(mfr + model + os.path.basename(p))
+        if all(w in hay for w in words):
+            out.append((p, mfr, model))
+    return out
+
+
 def load_qxf(path):
     root = ET.parse(path).getroot()
     q = lambda t: QXF_NS + t
@@ -476,15 +496,14 @@ def write_library_md(rig, lib):
 # ---------------------------------------------------------------- commands
 
 def cmd_find(a):
-    t = norm(a.text)
-    n = 0
-    for p in sorted(all_qxf()):
-        rel = os.path.splitext(os.path.basename(p))[0]
-        if t in norm(rel):
-            print(rel); n += 1
-            if n >= 40:
-                print("... (refine the search)"); break
-    if not n:
+    hits = search_qxf(a.text)
+    for p, mfr, model in hits[:40]:
+        print(f"{mfr} | {model}")
+    if len(hits) > 40:
+        print(f"... {len(hits) - 40} more (refine the search)")
+    if hits:
+        print("Use the exact Manufacturer and Model above in rig.json and `rig.py inspect`.")
+    else:
         dirs = fixture_dirs()
         print("no matches." + ("" if dirs else " No QLC+ fixture folders found; set QLC_FIXTURE_DIRS."))
 
@@ -492,7 +511,12 @@ def cmd_find(a):
 def cmd_inspect(a):
     p = find_qxf(a.manufacturer, a.model)
     if not p:
-        sys.exit(f"no definition found for {a.manufacturer} {a.model}; try `rig.py find`. If QLC+ has no definition, ask the user for the channel list.")
+        hits = search_qxf(a.manufacturer + " " + a.model)
+        if len(hits) == 1:
+            p = hits[0][0]
+        else:
+            msg = "closest matches:\n  " + "\n  ".join(f"{m} | {mo}" for _, m, mo in hits[:15]) if hits else "no similar definitions."
+            sys.exit(f"no exact definition for '{a.manufacturer}' '{a.model}'. Run `rig.py find`; {msg}\nIf QLC+ has no definition, ask the user for the channel list.")
     d = load_qxf(p)
     print(f"{d['manufacturer']} {d['model']} ({d['type']})  [{p}]")
     for mname, chans in d["modes"].items():
