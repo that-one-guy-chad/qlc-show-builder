@@ -47,7 +47,9 @@ python3 tools/validate_qxw.py "shows/My Song/My Song.qxw"
 - Shows use a millisecond time base (`TimeDivision Type="Time"`); BPM is only used to convert measures to ms. 4/4 is assumed.
 - The agent never touches live DMX output.
 - Bring your own audio; it is not distributed here. The DMX tables in `examples/garage-rig/DMX_GUIDE.md` are summarized from the COLORstrip Mini and GigBAR 2 user manuals; check the manufacturers' manuals for authoritative values.
-- Tested against QLC+ 5.2.2 files. The generated starter `.qxw` has been checked for well-formed XML and by `validate_qxw.py`, but not yet opened in QLC+ itself: if it fails to load, please open an issue.
+- **QLC+ version:** built shows are tested on QLC+ 5.x (5.2.2). Generated starter files also loaded on 4.10, and shows likely work on older versions, but that isn't verified.
+- **Why milliseconds, not BPM:** shows use a millisecond time base rather than QLC+'s BPM grid. In practice that has given better results in the show file (cues land where the CSV says, independent of any tempo setting), so BPM is only used to convert measures to ms.
+- Open an issue if a generated file fails to load.
 
 ## License
 
